@@ -7,11 +7,19 @@ export default function VideoCard({ video }: any) {
       <div className="space-y-3">
         {/* Thumbnail */}
         <div className="relative w-full aspect-video rounded-xl overflow-hidden bg-gray-100 dark:bg-neutral-800">
-          <img
-            src={`/video/${video?.thumbnail}`}
-            alt={video?.title || "Video"}
-            className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-          />
+          
+<img
+  src={
+    video?.thumbnail
+      ? `/video/${encodeURIComponent(
+          video.thumbnail.split(/[\\/]/).pop() || ""
+        )}`
+      : "/video/thumb1.jpg"
+  }
+  alt={video?.title || "Video"}
+  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+/>
+
           <div className="absolute bottom-2 right-2 rounded bg-black/80 px-1.5 py-0.5 text-xs text-white">
             00:07
           </div>

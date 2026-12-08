@@ -4,8 +4,8 @@ import { useRouter } from "next/navigation";
 interface VideoPlayerProps {
   video: {
     _id: string;
-    videotitle: string;
-    videoUrl: string;
+    title: string;
+    filename: string;
     filepath: string;
   };
   nextVideoId?: string;
@@ -16,6 +16,9 @@ export default function VideoPlayer({
   nextVideoId,
   toggleComments,
 }: VideoPlayerProps) {
+  console.log("VIDEO PLAYER PROP:", video);
+console.log("VIDEO FILENAME:", video?.filename);
+console.log("VIDEO FILEPATH:", video?.filepath);
   const videoRef = useRef<HTMLVideoElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const taps = useRef({
@@ -236,9 +239,9 @@ export default function VideoPlayer({
         }}
       >
         <source
-          src={`${process.env.NEXT_PUBLIC_BACKEND_URL}/video/stream/${video?.videoUrl}`}
-          type="video/mp4"
-        />
+  src={`${API_HOST}/video/stream/${encodeURIComponent(video.filename)}`}
+  type="video/mp4"
+/>
         Your browser does not support the video tag.
       </video>
       <div className="absolute inset-0 z-10 pointer-events-none">

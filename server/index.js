@@ -99,12 +99,15 @@ socket.on("end-call", ({ roomId }) => {
     console.log("User Disconnected:", socket.id);
   });
 });
-const DBURL = process.env.DB_URI;
+ const DBURL = process.env.DB_URI;
 mongoose
-  .connect(DBURL)
+  .connect(DBURL, {
+    serverSelectionTimeoutMS: 10000,
+    maxPoolSize: 10,
+  })
   .then(() => {
-    console.log("Mongodb connected");
+    console.log("MongoDB connected");
   })
   .catch((error) => {
-    console.log(error);
+    console.error("MongoDB connection error:", error);
   });

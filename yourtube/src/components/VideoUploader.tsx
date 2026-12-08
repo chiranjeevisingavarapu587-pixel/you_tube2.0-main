@@ -19,12 +19,12 @@ const VideoUploader = ({ channelId, channelName }: any) => {
     const files = e.target.files;
     if (files && files.length > 0) {
       const file = files[0];
-      if (!file.type.startsWith("video/")) {
-        toast.error("Please upload a valid video file.");
-        return;
-      }
-      if (file.size > 100 * 1024 * 1024) {
-        toast.error("File size exceeds 100MB limit.");
+      if (file.type !== "video/mp4") {
+  toast.error("Please upload an MP4 video only.");
+  return;
+}
+      if (file.size > 500 * 1024 * 1024) {
+        toast.error("File size exceeds 500MB limit.");
         return;
       }
       setVideoFile(file);
@@ -50,10 +50,10 @@ const VideoUploader = ({ channelId, channelName }: any) => {
     }
   };
   const handleUpload = async () => {
-    if (!videoFile || !videoTitle.trim()) {
-      toast.error("Please provide file and title");
-      return;
-    }
+    if (!videoFile || !videoTitle.trim() || !thumbnail) {
+  toast.error("Please provide video, thumbnail and title.");
+  return;
+}
     const formdata = new FormData();
     formdata.append("file", videoFile);
     if (thumbnail) {formdata.append("thumbnail", thumbnail);}
@@ -76,8 +76,8 @@ const VideoUploader = ({ channelId, channelName }: any) => {
           setUploadProgress(progress);
         },
       });
-      toast.success("Upload successfully");
-      resetForm();
+      setUploadComplete(true);
+toast.success("Video uploaded successfully");
     } catch (error) {
       console.error("Error uploading video:", error);
       toast.error("There was an error uploading your video. Please try again.");
@@ -103,13 +103,13 @@ const VideoUploader = ({ channelId, channelName }: any) => {
               or click to select files
             </p>
             <p className="text-xs text-gray-400 mt-4">
-              MP4, WebM, MOV or AVI • Up to 100MB
+              MP4, WebM, MOV or AVI • Up to 500MB
             </p>
             <input
               type="file"
               ref={fileInputRef}
               className="hidden"
-              accept="video/*"
+              accept="video/mp4"
               onChange={handlefilechange}
             />
             <input

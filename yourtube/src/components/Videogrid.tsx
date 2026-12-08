@@ -14,7 +14,7 @@ const Videogrid = () => {
         console.log("VIDEOS ARRAY:",res.data.videos);
         setvideo(res.data.videos);
       } catch (error) {
-        console.log("ERROR:",error);
+        console.error("Failed to fetch videos:", error);
       } finally {
         setloading(false);
       }
@@ -53,10 +53,16 @@ const Videogrid = () => {
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-6 px-2 sm:px-4">
       {loading ? (
-        <>Loading..</>
-      ) : (
-        videos.map((video: any) => <Videocard key={video._id} video={video} />)
-      )}
+  <p>Loading videos...</p>
+) : videos.length === 0 ? (
+  <p className="col-span-full text-center text-gray-500">
+    No videos available yet.
+  </p>
+) : (
+  videos.map((video: any) => (
+    <Videocard key={video._id} video={video} />
+  ))
+)}
     </div>
   );
 };

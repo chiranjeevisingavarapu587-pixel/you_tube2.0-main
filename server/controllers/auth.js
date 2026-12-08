@@ -1,13 +1,13 @@
 import jwt from "jsonwebtoken";
 import otpGenerator from "otp-generator";
 import { sendOTP } from "../filehelper/mailhelper.js";
-import users from "../Modals/Auth.js";
+import User from "../Modals/User.js";
 export const login = async (req, res) => {
   const { email, name, image, region, phone } = req.body;
   try {
-    let existingUser = await users.findOne({ email });
+    let existingUser = await User.findOne({ email });
     if (!existingUser) {
-      existingUser = await users.create({
+      existingUser = await User.create({
         email: email,
         phone: phone,
         name: name,
@@ -63,7 +63,7 @@ if (!southStates.includes(region)) {
 export const verifyOTP = async (req, res) => {
   const { email, otp } = req.body;
   try {
-    const existingUser = await users.findOne({ email });
+    const existingUser = await User.findOne({ email });
     if (!existingUser) {
       return res.status(404).json({ message: "User not found" });
     }
@@ -97,7 +97,7 @@ export const verifyOTP = async (req, res) => {
 export const resendOTP = async (req, res) => {
   const { email } = req.body;
   try {
-    const existingUser = await users.findOne({ email });
+    const existingUser = await User.findOne({ email });
     if (!existingUser) {
       return res.status(404).json({
         message: "User not found",
@@ -124,7 +124,7 @@ export const resendOTP = async (req, res) => {
 export const verifyPhone = async (req, res) => {
   const { email, phone } = req.body;
   try {
-    const existingUser = await users.findOne({ email });
+    const existingUser = await User.findOne({ email });
     if (!existingUser) {
       return res.status(404).json({
         message: "User not found",
@@ -152,7 +152,7 @@ export const updateprofile = async (req, res) => {
   const { id } = req.params;
   const { name, description } = req.body;
   try {
-    const updatedUser = await users.findByIdAndUpdate(
+    const updatedUser = await User.findByIdAndUpdate(
       id,
       { name, description },
       { new: true }
